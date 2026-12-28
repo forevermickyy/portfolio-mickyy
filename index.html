@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael — Software Engineer</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <meta
+    name="description"
+    content="Michael is a software engineer building full-stack websites, applications, and systems with React, Next.js, TypeScript, Java, and Python."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --accent: #ff4f17;
+      --accent-2: #ff7832;
+      --accent-glow: rgba(255, 82, 24, 0.42);
+      --glass-bg: rgba(12, 12, 14, 0.46);
+      --glass-bg-strong: rgba(10, 10, 12, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-soft: rgba(255, 255, 255, 0.08);
+      --ink: #ffffff;
+      --ink-soft: rgba(255, 255, 255, 0.8);
+      --ink-muted: rgba(255, 255, 255, 0.56);
+      --container: 1220px;
+      --pad-x: clamp(20px, 4.5vw, 56px);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: #000;
+      scroll-behavior: smooth;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #000;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* Fixed full-viewport scroll animation canvas */
+    #scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      pointer-events: none;
+    }
+
+    /* Transparent foreground wrapper scrolling smoothly over the canvas */
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + var(--pad-x) * 2);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .serif-italic {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .text-shadow {
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Glass surface used by cards (translucent so canvas stays visible) */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Shared Logo Mark */
+    .fluxora-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .fluxora-logo-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .btn-accent {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 28px var(--accent-glow);
+    }
+
+    .btn-accent:hover {
+      box-shadow: 0 12px 34px rgba(255, 82, 24, 0.56);
+    }
+
+    .btn-with-arrow {
+      padding: 4px 4px 4px 18px;
+      gap: 12px;
+      height: 42px;
+    }
+
+    .btn-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-with-arrow:hover .btn-circle {
+      transform: translateX(2px);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: clamp(32px, 3.8vw, 52px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    /* Avatar stack */
+    .avatar-stack {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .avatar-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 15, 18, 0.85);
+      margin-left: -8px;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-dot:first-child {
+      margin-left: 0;
+    }
+
+    .avatar-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin-left: -8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ============================================================
+       SECTION 1: HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 26px;
+      padding-bottom: 40px;
+      background: transparent;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(14, 14, 18, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      list-style: none;
+    }
+
+    .nav-pill a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.2s ease;
+    }
+
+    .nav-pill a:hover {
+      color: var(--ink);
+    }
+
+    .hero-body {
+      margin-block: auto;
+      padding-block: clamp(32px, 6vh, 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: end;
+      gap: clamp(28px, 5vw, 72px);
+      max-width: calc(var(--container) + var(--pad-x) * 2);
+    }
+
+    .hero-left {
+      max-width: 520px;
+    }
+
+    .hero-right {
+      justify-self: end;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .hero-title {
+      font-size: clamp(44px, 5.4vw, 78px);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .hero-title .serif-italic {
+      font-size: 1.08em;
+      font-weight: 400;
+      color: #fff;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 390px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat-card {
+      width: 156px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      text-align: left;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .partners-box {
+      display: contents;
+    }
+
+    .partners-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 820px) and (orientation: portrait) {
+      .hero-body {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 28px;
+      }
+
+      .hero-right {
+        justify-self: start;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .hero-stats {
+        justify-content: flex-start;
+      }
+    }
+
+    .partners-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 32px);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      list-style: none;
+    }
+
+    .partners-row li {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       SECTION 2: MEET THE MINDS
+    ============================================================ */
+    .minds {
+      padding-block: clamp(90px, 12vh, 150px);
+    }
+
+    .minds-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(40px, 6vh, 64px);
+    }
+
+    .minds-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 8px;
+    }
+
+    .ctrl-x {
+      color: var(--ink-muted);
+      font-size: 16px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .ctrl-dot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #111;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+    }
+
+    .minds-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: stretch;
+    }
+
+    .minds-portrait {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      max-height: 560px;
+      width: 100%;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    .minds-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .minds-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .minds-copy {
+      font-size: clamp(19px, 2vw, 25px);
+      font-weight: 400;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--ink-soft);
+      max-width: 540px;
+    }
+
+    .minds-copy strong {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .minds-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .minds-meta-label {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .minds-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .minds-stat-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .minds-stat-big {
+      font-size: clamp(32px, 3vw, 42px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+
+    .mini-stat-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .mini-stat-lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .minds-photo-stat {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 240px;
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      background: linear-gradient(155deg, rgba(255, 65, 18, 0.85) 0%, rgba(110, 10, 12, 0.88) 100%);
+    }
+
+    .minds-photo-stat img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: luminosity;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .minds-photo-stat > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       SECTION 3: DESIGN WITH PURPOSE (BENTO)
+    ============================================================ */
+    .purpose {
+      padding-block: clamp(90px, 12vh, 150px);
+    }
+
+    .centered-header {
+      text-align: center;
+      max-width: 640px;
+      margin-inline: auto;
+      margin-bottom: clamp(44px, 6vh, 72px);
+    }
+
+    .centered-header .section-sub {
+      margin-top: 16px;
+      max-width: 460px;
+      margin-inline: auto;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .bento-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bento-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .bento-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .bento-card p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .bento-media {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bento-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .orbit-graphic {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 132px;
+    }
+
+    .orbit-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 79, 23, 0.18) 0%, transparent 70%);
+    }
+
+    .orbit-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 79, 23, 0.14);
+      border: 1px solid rgba(255, 95, 36, 0.35);
+      box-shadow: 0 0 32px rgba(255, 79, 23, 0.28);
+    }
+
+    .bar-chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 112px;
+      flex: 1;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, #ff7832 0%, #ff3b0e 100%);
+      box-shadow: 0 0 18px rgba(255, 79, 23, 0.28);
+    }
+
+    .bar-stat {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .bar-stat strong {
+      display: block;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    /* ============================================================
+       SECTION 4: A SIMPLE, HUMAN-CENTERED WAY TO WORK
+    ============================================================ */
+    .process {
+      padding-block: clamp(90px, 12vh, 150px);
+    }
+
+    .split-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: clamp(44px, 6vh, 68px);
+      flex-wrap: wrap;
+    }
+
+    .split-header .section-sub {
+      max-width: 360px;
+      text-align: right;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: clamp(20px, 3vw, 40px);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .process-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .process-row:first-child {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .process-row.is-active {
+      border-bottom-color: rgba(255, 79, 23, 0.65);
+    }
+
+    .process-row::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * clamp(20px, 3vw, 40px) - 5px);
+      top: 44px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      border: 2px solid #000;
+    }
+
+    .process-row.is-active::before {
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .process-title {
+      font-size: clamp(20px, 1.9vw, 24px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .process-desc {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin-bottom: 20px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: rgba(18, 18, 22, 0.48);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .process-thumb {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+    }
+
+    .process-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ============================================================
+       SECTION 5: YOUR SUCCESS, SUPPORTED
+    ============================================================ */
+    .support {
+      padding-block: clamp(90px, 12vh, 150px);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.78fr) minmax(220px, 0.78fr) minmax(300px, 1.44fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .support-portrait-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .support-portrait-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .support-portrait-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    .support-portrait-card > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .support-portrait-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .support-portrait-card p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .support-assets-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .support-assets-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .support-assets-card p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .radar-graphic {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 12px auto 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 68%);
+    }
+
+    .radar-graphic::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .radar-node {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+
+    .radar-node.n1 { top: 8px; left: 8px; }
+    .radar-node.n2 { top: 8px; right: 8px; }
+    .radar-node.n3 { bottom: 8px; left: 8px; }
+    .radar-node.n4 { bottom: 8px; right: 8px; }
+
+    .radar-core {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .efficiency-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .efficiency-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--accent) 0%, #ff7a33 100%);
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .efficiency-banner-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .efficiency-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .efficiency-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .efficiency-body > div > p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 420px;
+    }
+
+    .efficiency-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .check-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 196px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    .gauge-label {
+      position: absolute;
+      inset: auto 0 6px 0;
+      text-align: center;
+    }
+
+    .gauge-label strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .gauge-label span {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       SECTION 6: TESTIMONIALS
+    ============================================================ */
+    .testimonials {
+      padding-block: clamp(90px, 12vh, 150px);
+    }
+
+    .testimonial-stage {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 760px) 72px;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .side-peek {
+      height: 220px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      backdrop-filter: blur(10px);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .side-peek:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .testimonial-card {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      min-height: 276px;
+    }
+
+    .testimonial-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #222;
+    }
+
+    .testimonial-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .quote-mark {
+      font-size: 36px;
+      line-height: 1;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-headline {
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .testimonial-author span {
+      color: var(--accent);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .testimonial-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .t-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .t-dot.is-active {
+      width: 26px;
+      background: var(--accent);
+    }
+
+    /* ============================================================
+       SECTION 7: GLOWING ARCS CTA + FOOTER
+    ============================================================ */
+    .cta-band {
+      position: relative;
+      padding-block: clamp(56px, 8vh, 88px);
+      overflow: hidden;
+    }
+
+    .glow-arc {
+      display: block;
+      width: 100%;
+      height: 92px;
+      overflow: visible;
+    }
+
+    .cta-inner {
+      position: relative;
+      padding-block: clamp(72px, 11vh, 120px);
+      text-align: center;
+    }
+
+    .cta-inner .section-heading {
+      font-size: clamp(36px, 4.6vw, 60px);
+      margin-bottom: 18px;
+    }
+
+    .cta-inner .section-sub {
+      max-width: 440px;
+      margin-inline: auto;
+      margin-bottom: 30px;
+    }
+
+    .cta-float {
+      position: absolute;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      pointer-events: none;
+    }
+
+    .cta-float img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cta-float.f1 {
+      width: 132px;
+      height: 82px;
+      left: 3%;
+      top: 16%;
+      filter: saturate(1.2);
+    }
+
+    .cta-float.f2 {
+      width: 78px;
+      height: 78px;
+      left: 16%;
+      bottom: 16%;
+    }
+
+    .cta-float.f3 {
+      width: 136px;
+      height: 82px;
+      right: 3%;
+      top: 14%;
+    }
+
+    .cta-float.f4 {
+      width: 76px;
+      height: 76px;
+      right: 16%;
+      bottom: 18%;
+    }
+
+    /* Footer */
+    .footer {
+      padding-top: 64px;
+      padding-bottom: 40px;
+      background: transparent;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(120px, 1fr));
+      gap: clamp(28px, 4vw, 56px);
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bio {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 280px;
+      margin: 16px 0 22px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-col a,
+    .footer-col li {
+      font-size: 13px;
+      color: var(--ink-soft);
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-pill { display: none; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .support-grid { grid-template-columns: 1fr 1fr; }
+      .efficiency-card { grid-column: 1 / -1; }
+      .cta-float { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .minds-grid { grid-template-columns: 1fr; }
+      .minds-portrait { max-height: 440px; }
+      .bento { grid-template-columns: 1fr; }
+      .process-row { grid-template-columns: 1fr; }
+      .split-header .section-sub { text-align: left; }
+      .support-grid { grid-template-columns: 1fr; }
+      .testimonial-stage { grid-template-columns: 1fr; }
+      .side-peek { display: none; }
+      .testimonial-card { grid-template-columns: 1fr; }
+      .testimonial-photo { max-width: 180px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .minds-cards { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-bottom { justify-content: flex-start; }
+      .partners-box, .partners-row { text-align: left; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <!-- ==========================================================
+         SECTION 1: HERO
+    ========================================================== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <header class="navbar">
+          <a href="#home" class="fluxora-brand text-shadow" aria-label="Mickyy, home">
+            <img class="fluxora-logo-svg" src="./assets/logo.svg" alt="" aria-hidden="true" style="width:28px;height:28px;object-fit:contain;" />
+            <span>mickyy<span style="color:var(--accent);">.</span></span>
+          </a>
+
+          <ul class="nav-pill">
+            <li><a href="#features">Work</a></li>
+            <li><a href="#how-it-works">Approach</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#product">Toolkit</a></li>
+            <li><a href="#blogs">Projects</a></li>
+          </ul>
+
+          <a href="mailto:mmquansah01@gmail.com" class="btn-pill btn-light">Let's talk</a>
+        </header>
+      </div>
+
+      <div class="container hero-body text-shadow">
+        <div class="hero-left">
+          <p class="eyebrow" style="margin-bottom:14px;">Software engineer &middot; Accra, Ghana</p>
+          <h1 class="hero-title">
+            Hi, I'm<br />
+            <span class="serif-italic">Michael.</span>
+          </h1>
+          <div class="hero-actions">
+            <a href="#features" class="btn-pill btn-accent btn-with-arrow">
+              <span>A few things I've made</span>
+              <span class="btn-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+            <a
+              href="https://github.com/forevermickyy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tag-pill"
+            >GitHub &#8599;</a>
+            <a
+              href="https://www.linkedin.com/in/michael-quansah-94abb7278/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tag-pill"
+            >LinkedIn &#8599;</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <p class="hero-sub">
+            I build full-stack websites, applications, and systems&mdash;from the
+            interface people use to the logic that powers it. I enjoy turning
+            practical ideas into useful software and learning something new with
+            every project.
+          </p>
+          <div class="hero-stats">
+            <div class="glass stat-card">
+              <div class="stat-value">03</div>
+              <div class="stat-label">Featured Projects</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-value">06</div>
+              <div class="stat-label">Core Technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-bottom text-shadow">
+        <div class="partners-box">
+          <p class="partners-label">Full-stack developer</p>
+          <ul class="partners-row">
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Next.js</li>
+            <li>Java</li>
+            <li>Python</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 2: ABOUT & SKILLS
+    ========================================================== -->
+    <section class="minds" id="about">
+      <div class="container">
+        <div class="minds-header reveal">
+          <div class="text-shadow">
+            <p class="eyebrow">01 / About &amp; skills</p>
+            <h2 class="section-heading">
+              I Like To Make<br />Things Work.
+            </h2>
+          </div>
+          <div class="minds-controls" aria-hidden="true">
+            <span class="ctrl-x">&times;</span>
+            <span class="ctrl-dot-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="3" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="minds-grid reveal">
+          <div class="minds-portrait">
+            <img src="./assets/support-portrait.jpg?v=pixel1" alt="Michael Quansah portrait" loading="lazy" />
+          </div>
+
+          <div class="minds-content">
+            <p class="minds-copy text-shadow">
+              <strong>I'm a software engineer focused on building</strong>
+              full-stack websites, applications, and systems. I enjoy working
+              across the stack, from shaping an interface to connecting it with
+              the logic and data behind it.
+            </p>
+
+            <div class="minds-meta-row text-shadow">
+              <div class="minds-meta-label">
+                An engineer who likes to build<br />Accra, Ghana
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a
+                  href="https://github.com/forevermickyy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tag-pill"
+                >GitHub &#8599;</a>
+                <a
+                  href="https://www.linkedin.com/in/michael-quansah-94abb7278/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tag-pill"
+                >LinkedIn &#8599;</a>
+              </div>
+            </div>
+
+            <div class="minds-cards">
+              <div class="glass minds-stat-card">
+                <div>
+                  <div class="minds-stat-big">06</div>
+                </div>
+                <div class="mini-stat-grid">
+                  <div>
+                    <div class="mini-stat-num">React</div>
+                    <div class="mini-stat-lbl">Interfaces</div>
+                  </div>
+                  <div>
+                    <div class="mini-stat-num">Next.js</div>
+                    <div class="mini-stat-lbl">Full-Stack</div>
+                  </div>
+                  <div>
+                    <div class="mini-stat-num">TypeScript</div>
+                    <div class="mini-stat-lbl">JavaScript</div>
+                  </div>
+                  <div>
+                    <div class="mini-stat-num">Java</div>
+                    <div class="mini-stat-lbl">Python</div>
+                  </div>
+                </div>
+                <a
+                  href="https://github.com/forevermickyy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-pill btn-accent"
+                  style="width:100%;"
+                >View GitHub</a>
+              </div>
+
+              <div class="minds-photo-stat">
+                <img src="./assets/studio-gallery.jpg" alt="" aria-hidden="true" loading="lazy" />
+                <div>
+                  <p style="font-size:12px;color:rgba(255,255,255,0.82);font-weight:500;">
+                    Hands-On Projects
+                  </p>
+                </div>
+                <div>
+                  <div class="minds-stat-big">03</div>
+                  <p style="font-size:12px;color:rgba(255,255,255,0.85);margin-top:4px;">
+                    A few things I've built across learning, commerce, and finance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3: SELECTED WORK (BENTO)
+    ========================================================== -->
+    <section class="purpose" id="features">
+      <div class="container">
+        <div class="centered-header text-shadow reveal">
+          <p class="eyebrow">02 / Selected work</p>
+          <h2 class="section-heading">
+            A Handful of Ideas,<br />Made Real.
+          </h2>
+          <p class="section-sub">
+            A few things I've built across learning, commerce, and finance.
+            Always building, improving, and learning through hands-on projects.
+          </p>
+        </div>
+
+        <div class="bento reveal">
+          <!-- Col 1 -->
+          <div class="bento-col">
+            <article class="glass bento-card">
+              <div class="bento-media">
+                <img src="./assets/mikeai.png" alt="MikeAI learning assistant" loading="lazy" style="object-position:top center;" />
+              </div>
+              <div>
+                <h3>
+                  <a
+                    href="https://github.com/forevermickyy/ai-learning-assistant"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >MikeAI &#8599;</a>
+                </h3>
+                <p style="color:var(--accent);font-size:11.5px;margin-bottom:6px;">
+                  01 &middot; AI learning assistant &middot; Web app
+                </p>
+                <p>
+                  An AI-powered learning workspace for creating quizzes,
+                  automating research, and turning ideas into prompts.
+                </p>
+              </div>
+            </article>
+
+            <article class="glass bento-card">
+              <div class="orbit-graphic" aria-hidden="true">
+                <div class="orbit-ring">
+                  <div class="orbit-center">
+                    <img class="fluxora-logo-svg" src="./assets/logo.svg" alt="" aria-hidden="true" style="width:26px;height:26px;object-fit:contain;" />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3>Build Across the Stack</h3>
+                <p>Connect thoughtful interfaces with reliable application logic and systems.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Col 2 -->
+          <div class="bento-col">
+            <article class="glass bento-card" style="flex:1;">
+              <div class="bento-media">
+                <img src="./assets/ecom.png" alt="Omar Phones & Accessories ecommerce website" loading="lazy" style="object-position:top center;" />
+              </div>
+              <div>
+                <p style="color:var(--accent);font-size:11.5px;margin-bottom:6px;">
+                  02 &middot; Ecommerce &middot; Online marketplace
+                </p>
+                <h3 style="margin-bottom:8px;">
+                  <a
+                    href="https://github.com/forevermickyy/E-commerce"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Ecommerce Site &#8599;</a>
+                </h3>
+                <p>
+                  An online store for browsing and buying phones and accessories,
+                  with product discovery and customer accounts.
+                </p>
+              </div>
+            </article>
+
+            <article class="glass bento-card" style="flex:0.85;">
+              <div class="tag-row">
+                <span class="tag-pill">React</span>
+                <span class="tag-pill">JavaScript</span>
+                <span class="tag-pill">Next.js</span>
+                <span class="tag-pill">TypeScript</span>
+                <span class="tag-pill">Java</span>
+                <span class="tag-pill">Python</span>
+              </div>
+              <h3>Curious by nature. Focused on the details.</h3>
+            </article>
+
+            <article class="glass bento-card" style="flex:1.15;">
+              <div>
+                <h3 style="font-size:18px;margin-bottom:8px;">Have something in mind?</h3>
+                <p>Tell me about it and let's turn practical ideas into useful software.</p>
+              </div>
+              <a href="mailto:mmquansah01@gmail.com" class="btn-pill btn-accent" style="width:100%;">Tell me about it</a>
+            </article>
+          </div>
+
+          <!-- Col 3 -->
+          <div class="bento-col">
+            <article class="glass bento-card">
+              <div class="bento-media">
+                <img src="./assets/defic.png" alt="DeFi cryptocurrency exchange website" loading="lazy" style="object-position:top center;" />
+              </div>
+              <div>
+                <p style="color:var(--accent);font-size:11.5px;margin-bottom:6px;">
+                  03 &middot; Cryptocurrency &middot; Exchange platform
+                </p>
+                <h3>
+                  <a
+                    href="https://github.com/forevermickyy/crypto-yt"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >DeFi &#8599;</a>
+                </h3>
+                <p>
+                  A crypto exchange experience for exploring, buying, selling,
+                  and tracking digital currencies.
+                </p>
+              </div>
+            </article>
+
+            <article class="glass bento-card">
+              <div class="bar-chart-wrap" aria-hidden="true">
+                <div class="bars">
+                  <div class="bar" style="height:36%;"></div>
+                  <div class="bar" style="height:50%;"></div>
+                  <div class="bar" style="height:64%;"></div>
+                  <div class="bar" style="height:78%;"></div>
+                  <div class="bar" style="height:88%;"></div>
+                  <div class="bar" style="height:100%;"></div>
+                </div>
+                <div class="bar-stat">
+                  <strong>Always</strong>
+                  Building &amp;<br />Learning
+                </div>
+              </div>
+              <div>
+                <h3>Explore More Work</h3>
+                <p>
+                  <a
+                    href="https://github.com/forevermickyy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color:var(--ink);"
+                  >Explore more on GitHub &#8599;</a>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4: THE APPROACH
+    ========================================================== -->
+    <section class="process" id="how-it-works">
+      <div class="container">
+        <div class="split-header text-shadow reveal">
+          <div>
+            <p class="eyebrow">03 / The approach</p>
+            <h2 class="section-heading">
+              Build With Purpose.<br />Keep Learning.
+            </h2>
+          </div>
+          <p class="section-sub">
+            Websites, applications, and systems&mdash;built thoughtfully from
+            understanding the problem to delivering across the stack.
+          </p>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="process-row is-active">
+            <div class="text-shadow">
+              <h3 class="process-title">01 &middot; Understand the problem</h3>
+              <p class="process-desc">
+                Get clear on the people, purpose, and practical needs before
+                choosing how to build.
+              </p>
+              <div class="tag-row">
+                <span class="tag-pill">People</span>
+                <span class="tag-pill">Purpose</span>
+                <span class="tag-pill">Practical Needs</span>
+                <span class="tag-pill">Planning</span>
+              </div>
+            </div>
+            <div class="process-thumb">
+              <img src="./assets/process-discovery.jpg?v=pixel1" alt="Understanding the problem" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="process-row">
+            <div class="text-shadow">
+              <h3 class="process-title">02 &middot; Build across the stack</h3>
+              <p class="process-desc">
+                Connect thoughtful interfaces with reliable application logic
+                and systems.
+              </p>
+              <div class="tag-row">
+                <span class="tag-pill">React</span>
+                <span class="tag-pill">Next.js</span>
+                <span class="tag-pill">TypeScript</span>
+                <span class="tag-pill">Java</span>
+                <span class="tag-pill">Python</span>
+              </div>
+            </div>
+            <div class="process-thumb">
+              <img src="./assets/process-design.jpg?v=pixel1" alt="Building across the stack" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="process-row">
+            <div class="text-shadow">
+              <h3 class="process-title">03 &middot; Keep getting better</h3>
+              <p class="process-desc">
+                Learn by making, improve the details, and take on new technical
+                challenges.
+              </p>
+              <div class="tag-row">
+                <span class="tag-pill">Hands-On</span>
+                <span class="tag-pill">Refinement</span>
+                <span class="tag-pill">New Challenges</span>
+                <span class="tag-pill">Growth</span>
+              </div>
+            </div>
+            <div class="process-thumb">
+              <img src="./assets/process-launch.jpg?v=pixel1" alt="Learning and improving details" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 5: MY TOOLKIT
+    ========================================================== -->
+    <section class="support" id="product">
+      <div class="container">
+        <div class="split-header text-shadow reveal">
+          <h2 class="section-heading">
+            My Toolkit,<br />In Practice
+          </h2>
+          <p class="section-sub">
+            My toolkit includes React, JavaScript, Next.js, TypeScript, Java,
+            and Python&mdash;always building through hands-on projects.
+          </p>
+        </div>
+
+        <div class="support-grid reveal">
+          <article class="support-portrait-card">
+            <img src="./assets/minds-portrait.jpg?v=pixel1" alt="Full-stack engineering focus" loading="lazy" />
+            <div>
+              <h3>Full-Stack Developer</h3>
+              <p>Building websites, applications, and systems end to end.</p>
+            </div>
+          </article>
+
+          <article class="glass support-assets-card">
+            <div class="radar-graphic" aria-hidden="true">
+              <span class="radar-node n1">✦</span>
+              <span class="radar-node n2">◎</span>
+              <span class="radar-node n3">▣</span>
+              <span class="radar-node n4">◈</span>
+              <div class="radar-core">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="3" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3>Core Technologies</h3>
+              <p>React, JavaScript, Next.js, TypeScript, Java, and Python.</p>
+            </div>
+            <a
+              href="https://github.com/forevermickyy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill btn-accent"
+              style="width:100%;"
+            >Explore GitHub</a>
+          </article>
+
+          <article class="glass efficiency-card">
+            <div class="efficiency-banner">
+              <span class="efficiency-banner-icon" aria-hidden="true">+</span>
+              <span>Curious by nature. Focused on the details.</span>
+            </div>
+            <div class="efficiency-body">
+              <div>
+                <h3>Building Component-Driven Interfaces &amp; Systems</h3>
+                <p>
+                  From shaping clean user interfaces in React and Next.js to
+                  writing reliable application logic with TypeScript, Java, and
+                  Python.
+                </p>
+              </div>
+
+              <div class="efficiency-bottom">
+                <ul class="check-list">
+                  <li>React, JavaScript &amp; Next.js interfaces</li>
+                  <li>TypeScript for structured front-end &amp; app code</li>
+                  <li>Java &amp; Python for backend logic and systems</li>
+                </ul>
+
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 200 112" width="196" height="112" fill="none" aria-hidden="true">
+                    <path
+                      d="M 18 100 A 82 82 0 0 1 182 100"
+                      stroke="rgba(255,255,255,0.12)"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M 18 100 A 82 82 0 0 1 156 42"
+                      stroke="url(#gaugeGrad)"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <defs>
+                      <linearGradient id="gaugeGrad" x1="18" y1="100" x2="156" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ff3d0e" />
+                        <stop offset="100%" stop-color="#ff8c42" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="gauge-label">
+                    <strong>06</strong>
+                    <span>Core Tools</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 6: PROJECT HIGHLIGHTS CAROUSEL
+    ========================================================== -->
+    <section class="testimonials" id="blogs">
+      <div class="container">
+        <div class="centered-header text-shadow reveal">
+          <h2 class="section-heading">
+            Featured<br />Projects
+          </h2>
+          <p class="section-sub">
+            A closer look at three things I've built across learning, commerce,
+            and finance.
+          </p>
+        </div>
+
+        <div class="testimonial-stage reveal">
+          <button class="side-peek" id="prevQuote" aria-label="Previous project">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <article class="glass testimonial-card" aria-live="polite">
+            <div class="testimonial-photo" style="background:#0e0e12;">
+              <img id="quoteImg" src="./assets/mikeai.png" alt="MikeAI project preview" style="object-fit:contain;" />
+            </div>
+            <div>
+              <div class="quote-mark" aria-hidden="true" id="quoteNum">01</div>
+              <h3 class="testimonial-headline" id="quoteTitle">MikeAI</h3>
+              <p class="testimonial-text" id="quoteBody">
+                An AI-powered learning workspace for creating quizzes,
+                automating research, and turning ideas into prompts.
+              </p>
+              <p class="testimonial-author" id="quoteAuthor">
+                <a
+                  href="https://github.com/forevermickyy/ai-learning-assistant"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View on GitHub &#8599;</a>
+                <span>AI learning assistant &middot; Web app</span>
+              </p>
+            </div>
+          </article>
+
+          <button class="side-peek" id="nextQuote" aria-label="Next project">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="testimonial-dots" id="quoteDots" role="tablist" aria-label="Project slides">
+          <button class="t-dot is-active" data-index="0" aria-label="MikeAI"></button>
+          <button class="t-dot" data-index="1" aria-label="Ecommerce Site"></button>
+          <button class="t-dot" data-index="2" aria-label="DeFi"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 7: GLOWING ARCS CTA + FOOTER
+    ========================================================== -->
+    <section class="cta-band" id="contact">
+      <!-- Top concave glowing orange arc -->
+      <svg class="glow-arc" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcGradTop" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ff4f17" stop-opacity="0" />
+            <stop offset="22%" stop-color="#ff6d2b" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#fff4e6" stop-opacity="1" />
+            <stop offset="78%" stop-color="#ff6d2b" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#ff4f17" stop-opacity="0" />
+          </linearGradient>
+          <filter id="arcGlow" x="-10%" y="-80%" width="120%" height="260%">
+            <feGaussianBlur stdDeviation="7" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path
+          d="M 0 12 Q 720 116 1440 12"
+          stroke="url(#arcGradTop)"
+          stroke-width="3.5"
+          fill="none"
+          filter="url(#arcGlow)"
+        />
+      </svg>
+
+      <div class="container cta-inner text-shadow reveal">
+        <div class="cta-float f1" aria-hidden="true">
+          <img src="./assets/studio-gallery.jpg" alt="" />
+        </div>
+        <div class="cta-float f2" aria-hidden="true">
+          <img src="./assets/support-portrait.jpg?v=pixel1" alt="" />
+        </div>
+        <div class="cta-float f3" aria-hidden="true">
+          <img src="./assets/process-launch.jpg?v=pixel1" alt="" />
+        </div>
+        <div class="cta-float f4" aria-hidden="true">
+          <img src="./assets/minds-portrait.jpg?v=pixel1" alt="" />
+        </div>
+
+        <p class="eyebrow">04 / Your turn</p>
+        <h2 class="section-heading">
+          Let's Make<br />It <span class="serif-italic">Happen.</span>
+        </h2>
+        <p class="section-sub">
+          Have something in mind? Good things start with a conversation.
+        </p>
+        <a href="mailto:mmquansah01@gmail.com" class="btn-pill btn-accent btn-with-arrow">
+          <span>Tell me about it</span>
+          <span class="btn-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Bottom convex glowing orange arc -->
+      <svg class="glow-arc" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M 0 84 Q 720 -20 1440 84"
+          stroke="url(#arcGradTop)"
+          stroke-width="3.5"
+          fill="none"
+          filter="url(#arcGlow)"
+        />
+      </svg>
+    </section>
+
+    <footer class="footer text-shadow">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#home" class="fluxora-brand">
+              <img class="fluxora-logo-svg" src="./assets/logo.svg" alt="" aria-hidden="true" style="width:28px;height:28px;object-fit:contain;" />
+              <span>mickyy<span style="color:var(--accent);">.</span></span>
+            </a>
+            <p class="footer-bio">
+              Software engineer in Accra, Ghana building full-stack
+              websites, applications, and systems.
+            </p>
+            <a href="mailto:mmquansah01@gmail.com" class="btn-pill btn-accent btn-with-arrow">
+              <span>Tell me about it</span>
+              <span class="btn-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="#home">Intro</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#features">Selected work</a></li>
+              <li><a href="#how-it-works">Approach</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://github.com/forevermickyy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/michael-quansah-94abb7278/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://wa.me/233207333553" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:mmquansah01@gmail.com">mmquansah01@gmail.com</a></li>
+              <li>Accra, Ghana</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="footer-bottom">
+          Made with care, wherever you are. &middot;
+          <a href="#home" style="color:var(--ink-soft);">Back to top &uarr;</a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 192;
+      const FRAME_PATH = (index) =>
+        `./frames/ezgif-frame-${String(index + 1).padStart(3, "0")}.jpg`;
+      const CONCURRENCY = 8;
+      const DAMPING = 9.5;
+      const SETTLE_EPSILON = 0.002;
+      const MAX_DPR = 2;
+
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const frames = new Array(FRAME_COUNT).fill(null);
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+      let currentFrame = 0;
+      let targetFrame = 0;
+      let lastDrawnIndex = -1;
+      let rafId = null;
+      let lastTime = 0;
+
+      function clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+      }
+
+      function getTargetFrame() {
+        const maxScroll = Math.max(
+          document.documentElement.scrollHeight - window.innerHeight,
+          1
+        );
+        const progress = clamp(window.scrollY / maxScroll, 0, 1);
+        return progress * (FRAME_COUNT - 1);
+      }
+
+      function findNearestLoadedIndex(desired) {
+        if (frames[desired]) return desired;
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          const prev = desired - offset;
+          const next = desired + offset;
+          if (prev >= 0 && frames[prev]) return prev;
+          if (next < FRAME_COUNT && frames[next]) return next;
+        }
+        return -1;
+      }
+
+      function drawCover(source) {
+        const srcW = source.width || source.naturalWidth;
+        const srcH = source.height || source.naturalHeight;
+        if (!srcW || !srcH || !viewportWidth || !viewportHeight) return;
+
+        const canvasRatio = viewportWidth / viewportHeight;
+        const imageRatio = srcW / srcH;
+
+        let drawW;
+        let drawH;
+        let offsetX;
+        let offsetY;
+
+        if (canvasRatio > imageRatio) {
+          drawW = viewportWidth;
+          drawH = viewportWidth / imageRatio;
+          offsetX = 0;
+          offsetY = (viewportHeight - drawH) * 0.5;
+        } else {
+          drawH = viewportHeight;
+          drawW = viewportHeight * imageRatio;
+          offsetX = (viewportWidth - drawW) * 0.5;
+          offsetY = 0;
+        }
+
+        ctx.drawImage(source, offsetX, offsetY, drawW, drawH);
+      }
+
+      function renderFrame(index, force = false) {
+        const resolved = findNearestLoadedIndex(clamp(index, 0, FRAME_COUNT - 1));
+        if (resolved === -1) return;
+        if (!force && resolved === lastDrawnIndex) return;
+        drawCover(frames[resolved]);
+        lastDrawnIndex = resolved;
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        viewportWidth = window.innerWidth;
+        viewportHeight = window.innerHeight;
+        canvas.width = Math.max(1, Math.round(viewportWidth * dpr));
+        canvas.height = Math.max(1, Math.round(viewportHeight * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        targetFrame = getTargetFrame();
+        if (rafId === null) {
+          currentFrame = targetFrame;
+        }
+        renderFrame(Math.round(currentFrame), true);
+      }
+
+      function tick(now) {
+        const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+        lastTime = now;
+
+        const delta = targetFrame - currentFrame;
+        if (reducedMotion || Math.abs(delta) < SETTLE_EPSILON) {
+          currentFrame = targetFrame;
+          renderFrame(Math.round(currentFrame));
+          rafId = null;
+          lastTime = 0;
+          return;
+        }
+
+        const factor = 1 - Math.exp(-DAMPING * dt);
+        currentFrame += delta * factor;
+        renderFrame(Math.round(currentFrame));
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function scheduleRender() {
+        if (rafId === null) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function onScroll() {
+        targetFrame = getTargetFrame();
+        scheduleRender();
+      }
+
+      function buildLoadOrder() {
+        const added = new Uint8Array(FRAME_COUNT);
+        const order = [];
+        const add = (idx) => {
+          if (idx >= 0 && idx < FRAME_COUNT && !added[idx]) {
+            added[idx] = 1;
+            order.push(idx);
+          }
+        };
+
+        add(0);
+        add(FRAME_COUNT - 1);
+        for (const stride of [16, 8, 4, 2, 1]) {
+          for (let i = 0; i < FRAME_COUNT; i += stride) add(i);
+        }
+        return order;
+      }
+
+      async function loadFrame(index) {
+        const url = FRAME_PATH(index);
+        try {
+          if (typeof createImageBitmap === "function") {
+            const response = await fetch(url);
+            if (!response.ok) return;
+            const blob = await response.blob();
+            frames[index] = await createImageBitmap(blob);
+          } else {
+            await new Promise((resolve, reject) => {
+              const img = new Image();
+              img.decoding = "async";
+              img.onload = () => {
+                frames[index] = img;
+                resolve();
+              };
+              img.onerror = reject;
+              img.src = url;
+            });
+          }
+
+          const desired = Math.round(currentFrame);
+          if (lastDrawnIndex === -1 || index === desired) {
+            renderFrame(desired, true);
+          } else if (
+            Math.abs(index - desired) < Math.abs(lastDrawnIndex - desired)
+          ) {
+            renderFrame(desired, true);
+          }
+        } catch {
+          // Ignore individual frame load failures gracefully.
+        }
+      }
+
+      async function preloadFrames() {
+        const order = buildLoadOrder();
+        const initialIndex = clamp(Math.round(targetFrame), 0, FRAME_COUNT - 1);
+        await loadFrame(initialIndex);
+
+        let cursor = 0;
+        const worker = async () => {
+          while (cursor < order.length) {
+            const nextIndex = order[cursor++];
+            if (frames[nextIndex]) continue;
+            await loadFrame(nextIndex);
+          }
+        };
+
+        await Promise.all(
+          Array.from({ length: CONCURRENCY }, () => worker())
+        );
+      }
+
+      function initReveals() {
+        const nodes = document.querySelectorAll(".reveal");
+        if (reducedMotion || !("IntersectionObserver" in window)) {
+          nodes.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        nodes.forEach((el) => observer.observe(el));
+      }
+
+      function initTestimonials() {
+        const projects = [
+          {
+            num: "01",
+            img: "./assets/mikeai.png",
+            alt: "MikeAI project preview",
+            title: "MikeAI",
+            body: "An AI-powered learning workspace for creating quizzes, automating research, and turning ideas into prompts.",
+            category: "AI learning assistant · Web app",
+            url: "https://github.com/forevermickyy/ai-learning-assistant",
+          },
+          {
+            num: "02",
+            img: "./assets/ecom.png",
+            alt: "Ecommerce Site project preview",
+            title: "Ecommerce Site",
+            body: "An online store for browsing and buying phones and accessories, with product discovery and customer accounts.",
+            category: "Ecommerce · Online marketplace",
+            url: "https://github.com/forevermickyy/E-commerce",
+          },
+          {
+            num: "03",
+            img: "./assets/defic.png",
+            alt: "DeFi project preview",
+            title: "DeFi",
+            body: "A crypto exchange experience for exploring, buying, selling, and tracking digital currencies.",
+            category: "Cryptocurrency · Exchange platform",
+            url: "https://github.com/forevermickyy/crypto-yt",
+          },
+        ];
+
+        let idx = 0;
+        const numEl = document.getElementById("quoteNum");
+        const imgEl = document.getElementById("quoteImg");
+        const titleEl = document.getElementById("quoteTitle");
+        const bodyEl = document.getElementById("quoteBody");
+        const authorEl = document.getElementById("quoteAuthor");
+        const dots = Array.from(document.querySelectorAll(".t-dot"));
+
+        function setSlide(next) {
+          idx = (next + projects.length) % projects.length;
+          const p = projects[idx];
+          numEl.textContent = p.num;
+          imgEl.src = p.img;
+          imgEl.alt = p.alt;
+          titleEl.textContent = p.title;
+          bodyEl.textContent = p.body;
+          authorEl.innerHTML = `<a href="${p.url}" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a> <span>${p.category}</span>`;
+          dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+        }
+
+        document.getElementById("prevQuote").addEventListener("click", () => setSlide(idx - 1));
+        document.getElementById("nextQuote").addEventListener("click", () => setSlide(idx + 1));
+        dots.forEach((dot) =>
+          dot.addEventListener("click", () => setSlide(Number(dot.dataset.index)))
+        );
+      }
+
+      resize();
+      currentFrame = targetFrame;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("orientationchange", resize, { passive: true });
+      window.addEventListener("load", onScroll, { passive: true });
+
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => {
+          targetFrame = getTargetFrame();
+          scheduleRender();
+        });
+        ro.observe(document.body);
+      }
+
+      initReveals();
+      initTestimonials();
+      preloadFrames();
+    })();
+  </script>
+</body>
+</html>
